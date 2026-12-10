@@ -1,68 +1,53 @@
-# Simulador de Puente de Una Vía
+# Simulador de puente de una vía
 
-Este proyecto simula la gestión de tráfico en un puente de una sola vía, utilizando una arquitectura distribuida con un servidor central y múltiples clientes (vehículos). Incluye una interfaz gráfica para visualizar el estado del puente, los vehículos y las operaciones de control.
+Simulación del tráfico en un puente de una sola vía con una arquitectura distribuida: un servidor central coordina el acceso y varios clientes (vehículos) esperan su turno. Incluye una interfaz gráfica para ver el estado del puente, las colas y las estadísticas en tiempo real.
 
-## Componentes principales
+## Componentes
 
-- **servidor.py**  
-  Gestiona el acceso al puente, controla las colas de espera y comunica el estado a los clientes.
+| Archivo | Rol |
+| --- | --- |
+| `servidor.py` | Gestiona el acceso al puente, las colas de espera y el estado que consultan los clientes |
+| `interfaz.py` | Visualización en Pygame, alta y edición de vehículos, estadísticas y logs |
+| `main.py` | Lanza y supervisa los procesos del servidor y la interfaz |
+| `menu.py` | Menú principal para iniciar y cerrar la simulación |
 
-- **interfaz.py**  
-  Visualiza la simulación en tiempo real, permite agregar y modificar vehículos, y muestra estadísticas y logs.
-
-- **main.py**  
-  Administra el ciclo de vida de los procesos del servidor y la interfaz gráfica.
-
-- **menu.py**  
-  Proporciona un menú principal para iniciar y cerrar la simulación.
-
-## Requisitos
+## Stack
 
 - Python 3.8+
-- [pygame](https://www.pygame.org/)
-- [customtkinter](https://github.com/TomSchimansky/CustomTkinter)
-- [Pillow](https://python-pillow.org/) (solo para el menú)
-- Carpeta `assets` con imágenes para el menú
+- Pygame (visualización)
+- CustomTkinter (menú)
+- Pillow (imágenes del menú)
 
-Instala las dependencias con:
+## Estructura
 
-```bash
-pip install pygame customtkinter Pillow
+```
+main.py          # SimulacionManager: arranca servidor + interfaz
+servidor.py      # lógica del puente y colas
+interfaz.py      # render y panel de control
+menu.py          # menú de inicio
+assets/          # imágenes del menú
+requirements.txt
 ```
 
-o también puede ejecutar:
+## Instalación
 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Uso
+## Ejecución
 
-1. Ejecuta `menu.py` para abrir el menú principal.
-2. Desde el menú, inicia la simulación. Esto lanzará el servidor y la interfaz gráfica.
-3. Usa la interfaz para agregar vehículos, modificar sus parámetros y observar el tráfico en el puente.
+```bash
+python main.py
+```
 
-## Funcionalidades
-
-- **Agregar vehículo:**  
-  Añade un nuevo carro con velocidad, descanso y dirección configurables.
-
-- **Modificar vehículo:**  
-  Permite cambiar la velocidad y el tiempo de descanso de cada carro en la simulación.
-
-- **Panel de control:**  
-  Muestra el estado del puente, semáforos, colas y un registro de eventos.
+El proceso abre el servidor, espera dos segundos y lanza la interfaz. Al cerrar la ventana se terminan ambos procesos.
 
 ## Notas
 
-- Los vehículos no se superponen al panel lateral.
+- La carpeta `assets/` debe existir con las imágenes del menú; sin ellas el menú no se dibuja.
 - Solo se pueden modificar los parámetros de velocidad y descanso de los vehículos.
-- El menú requiere imágenes en la carpeta `assets` para los iconos.
-
-## Créditos
-
-Franmari Garcia
-
-Magleo Medina
-
----
+- Los vehículos no se superponen al panel lateral.
+- Proyecto de la materia Sistemas Distribuidos; trabajo en equipo con Franmari García.
